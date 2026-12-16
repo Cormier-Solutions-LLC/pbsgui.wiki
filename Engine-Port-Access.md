@@ -1,4 +1,4 @@
-> Proposed in [PR 4](https://github.com/cormierconsulting/pbsgui/pull/4); not included in Core 2.
+> Available in [Cormier Core 3](https://github.com/cormierconsulting/pbsgui/releases/tag/v0.4.0-cormier-core.3), including merged PRs #4 and #5.
 
 ### Engine firewall helper
 
@@ -38,3 +38,6 @@ application upgrades/downgrades. To remove the example rule in elevated PowerShe
 ```powershell
 Remove-NetFirewallRule -PolicyStore PersistentStore -Name 'PBSGui-Web-Port-8097'
 ```
+
+
+See [installation and maintenance](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices) for application and firewall cleanup.
