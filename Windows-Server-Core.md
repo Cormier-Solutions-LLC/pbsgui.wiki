@@ -333,6 +333,14 @@ Use an elevated foreground web host when connecting to the real engine's protect
 pipe. Custom configuration paths are supported only for foreground operation;
 service management always uses the protected machine configuration.
 
+## HTTP to HTTPS redirect
+
+With TLS enforcement enabled, a plain HTTP request on the configured listener
+port receives an HTTPS redirect on that same port. Paths and query strings are
+preserved; restricted public URLs use their configured origin. Plain HTTP cannot
+reach application or sign-in handlers in TLS mode. No separate port 80 listener
+or firewall rule is created. Disabling TLS restores ordinary HTTP operation.
+
 
 ---
 [Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/SERVER-CORE.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)

@@ -2,6 +2,7 @@
 
 - [Home](https://github.com/cormierconsulting/pbsgui/wiki)
 - [Installation choices](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices)
+- [SQL-host backup services](https://github.com/cormierconsulting/pbsgui/wiki/Backup-Services)
 - [Security validation](https://github.com/cormierconsulting/pbsgui/wiki/Security-Validation)
 - [Getting started](https://github.com/cormierconsulting/pbsgui/wiki/Getting-Started)
 - [Server Core / web configuration](https://github.com/cormierconsulting/pbsgui/wiki/Windows-Server-Core)
