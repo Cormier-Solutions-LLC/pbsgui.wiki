@@ -1,6 +1,6 @@
 # Development change history
 
-These changes are available on [codex/installer-management](https://github.com/cormierconsulting/pbsgui/tree/codex/installer-management).
+These changes are available on [main](https://github.com/cormierconsulting/pbsgui/tree/main).
 This page describes implementation and test evidence, not a production deployment.
 
 The installer maintenance update adds local inventory, uninstall/full wipe and
@@ -43,13 +43,15 @@ retains filesystem timestamp precision, with the regression now passing.
 
 ## Publication and builds
 
-The wiki is separate from the source repository. Released Core 2 is on main. The maintenance update is proposed in PR 5, and the engine firewall helper in PR 4; both are unreleased.
+The wiki is separate from the source repository. Core 3 includes the merged
+firewall and maintenance changes on main; use its release package or an artifact
+that matches the selected source revision.
 Use [successful development workflow runs](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml)
 for the matching Server Core artifact, and inspect the operational report artifacts.
 
 The wiki's maintained templates and publisher are in
-[`docs/wiki`](https://github.com/cormierconsulting/pbsgui/tree/codex/installer-management/docs/wiki) and
-[`scripts/Publish-Wiki.ps1`](https://github.com/cormierconsulting/pbsgui/blob/codex/installer-management/scripts/Publish-Wiki.ps1).
+[`docs/wiki`](https://github.com/cormierconsulting/pbsgui/tree/main/docs/wiki) and
+[`scripts/Publish-Wiki.ps1`](https://github.com/cormierconsulting/pbsgui/blob/main/scripts/Publish-Wiki.ps1).
 The publisher copies the full Server Core, CLI, operational testing and manual
 qualification guides from their maintained source documents and rewrites wiki links.
 

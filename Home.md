@@ -4,9 +4,11 @@ PBSGui backs up Windows files and SQL Server databases to Proxmox Backup Server.
 This fork adds a standalone web interface, a complete terminal interface and
 repeatable operational validation for headless Windows Server Core use.
 
-**Released version:** [Cormier Core 2](https://github.com/cormierconsulting/pbsgui/releases/tag/v0.4.0-cormier-core.2), from fork main. It includes Desktop/Web/CLI, configurable TLS, machine certificates and port diagnostics.
-
-**Proposed updates:** [PR 4](https://github.com/cormierconsulting/pbsgui/pull/4) adds engine firewall Try to enable / Show command; [PR 5](https://github.com/cormierconsulting/pbsgui/pull/5) adds local inventory/uninstall/full wipe and optional WinRM setup. These features are not in Core 2. The installation guide below describes the PR 5 package and marks its maintenance options separately.
+**These changes are on [main](https://github.com/cormierconsulting/pbsgui/tree/main)** and the fork's
+`main` branch. [Cormier Core 3](https://github.com/cormierconsulting/pbsgui/releases/tag/v0.4.0-cormier-core.3)
+includes the engine firewall helper, local uninstall/full wipe and optional WinRM
+setup. Use a published release package, or a successful workflow artifact that
+matches the source revision you intend to test.
 
 | Guide | Contents |
 | --- | --- |

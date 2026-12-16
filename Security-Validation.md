@@ -1,4 +1,4 @@
-> Applies to [codex/installer-management](https://github.com/cormierconsulting/pbsgui/tree/codex/installer-management). Released Core 2 is available from the fork releases. New maintenance features below are proposed in PR 5 and are not included in Core 2.
+> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
 
 # Security and vulnerability validation
 
@@ -40,6 +40,11 @@ The source/workflow review also changed:
   Authenticode verification before execution.
 - SQL connections require encryption and certificate/host validation; the previous
   unconditional `trust_cert()` bypass was removed.
+- The standalone engine port-access helper requires an explicit automatic action
+  and OS administrator privileges. Command printing is read-only. Automatic setup
+  uses system PowerShell and its trusted NetSecurity module, validates the numeric
+  port, limits changes to a named helper-owned Domain/Private rule and refuses
+  conflicting owner markers. It does not open Public profiles or alter services.
 
 ## SQL certificate requirement
 
@@ -106,7 +111,7 @@ The dependency gate now runs with `--deny warnings`; no advisory ignores were ad
 | RUSTSEC-2024-0429 | glib 0.18.5 | Updated to glib 0.22 through the maintained desktop cohort |
 | RUSTSEC-2026-0097 | rand 0.7.3 | Windows authentication uses a documented winauth patch with rand 0.8.8 |
 
-The [winauth patch](https://github.com/cormierconsulting/pbsgui/blob/codex/installer-management/docs/../vendor/winauth/README.pbsgui.md) retains integrated Windows
+The [winauth patch](https://github.com/cormierconsulting/pbsgui/blob/main/docs/../vendor/winauth/README.pbsgui.md) retains integrated Windows
 authentication and includes upstream source provenance and licenses. Its portable
 protocol tests and Windows SSPI handshake run in CI. Scheduling regressions cover
 DST gaps (including half-hour changes), repeated times and leap-year month ends.
@@ -151,4 +156,4 @@ penetration testing. See [OPERATIONAL-TESTS.md](https://github.com/cormierconsul
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/codex/installer-management/docs/SECURITY-VALIDATION.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/SECURITY-VALIDATION.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)

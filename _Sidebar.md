@@ -13,6 +13,4 @@
 - [Troubleshooting](https://github.com/cormierconsulting/pbsgui/wiki/Troubleshooting)
 - [Change history](https://github.com/cormierconsulting/pbsgui/wiki/Change-History)
 
-[Development source](https://github.com/cormierconsulting/pbsgui/tree/codex/installer-management) · [Build artifacts](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml)
-
-- [Engine firewall helper (PR 4)](https://github.com/cormierconsulting/pbsgui/wiki/Engine-Port-Access)
+[Development source](https://github.com/cormierconsulting/pbsgui/tree/main) · [Build artifacts](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml)

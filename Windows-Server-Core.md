@@ -1,4 +1,4 @@
-> Applies to [codex/installer-management](https://github.com/cormierconsulting/pbsgui/tree/codex/installer-management). Released Core 2 is available from the fork releases. New maintenance features below are proposed in PR 5 and are not included in Core 2.
+> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
 
 # Web interface on Windows Server Core
 
@@ -138,6 +138,21 @@ Otherwise add a rule restricted to your administration subnet, for example:
 New-NetFirewallRule -DisplayName 'PBSGui web management' -Direction Inbound -Protocol TCP -LocalPort 8079 -RemoteAddress 192.168.10.0/24 -Profile Domain,Private -Action Allow
 ```
 
+For an interactive **Try to enable / Show command** choice, use the engine's
+standalone helper. The example permits Domain/Private traffic from any remote
+address; it does not change the listener binding or start services:
+
+```powershell
+.\pbsgui-engine.exe port-access --port 8097
+# Or print only / try automatically:
+.\pbsgui-engine.exe port-access --port 8097 --show-command
+.\pbsgui-engine.exe port-access --port 8097 --try-enable
+```
+
+Automatic changes require elevation. Printed commands need no elevation and can
+be saved for an administrator. See [CLI.md](https://github.com/cormierconsulting/pbsgui/wiki/CLI-Reference#engine-firewall-helper) for rule
+ownership, persistence, removal and failure behavior.
+
 Open `http://SERVER-IP:8079` or `https://SERVER-IP:8079` according to the configured
 TLS mode and sign in with the generated access key. Browser sessions use HttpOnly, SameSite=Strict cookies
 (Secure under HTTPS), expire after the configured interval, and are lost on restart.
@@ -224,4 +239,4 @@ service management always uses the protected machine configuration.
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/codex/installer-management/docs/SERVER-CORE.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/SERVER-CORE.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)

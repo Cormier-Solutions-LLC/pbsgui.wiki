@@ -1,4 +1,4 @@
-> Applies to [codex/installer-management](https://github.com/cormierconsulting/pbsgui/tree/codex/installer-management). Released Core 2 is available from the fork releases. New maintenance features below are proposed in PR 5 and are not included in Core 2.
+> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
 
 # Choose an interface during installation
 
@@ -186,4 +186,4 @@ unsigned; component selection does not change signing requirements.
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/codex/installer-management/docs/INSTALLATION.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/INSTALLATION.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)

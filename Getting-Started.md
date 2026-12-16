@@ -1,6 +1,6 @@
 # Getting started
 
-This guide applies to [codex/installer-management](https://github.com/cormierconsulting/pbsgui/tree/codex/installer-management) in this fork.
+This guide applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main) in this fork.
 
 ## Choose a package
 
@@ -10,7 +10,7 @@ select Web or CLI on Server Core. See [installation choices](https://github.com/
 for the executable installer, unified ZIP, unattended flags and upgrade behavior.
 
 Open [Server Core workflow runs](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml), choose
-a successful run for `codex/installer-management`, and download **pbsgui-server-core-windows-x64**.
+a successful run for `main`, and download **pbsgui-server-core-windows-x64**.
 The downloaded Actions artifact contains a versioned Windows ZIP and its `.sha256`
 sidecar. Extract the Actions artifact first, then verify and extract the inner ZIP.
 Do not use an upstream desktop installer when you want this fork's headless tools.
