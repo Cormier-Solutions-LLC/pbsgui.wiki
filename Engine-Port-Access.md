@@ -1,4 +1,4 @@
-> Available in [Cormier Core 3](https://github.com/cormierconsulting/pbsgui/releases/tag/v0.4.0-cormier-core.3), including merged PRs #4 and #5.
+> Available in [Cormier Core 4](https://github.com/cormierconsulting/pbsgui/releases/tag/v0.4.0-cormier-core.4).
 
 ### Engine firewall helper
 
@@ -40,4 +40,4 @@ Remove-NetFirewallRule -PolicyStore PersistentStore -Name 'PBSGui-Web-Port-8097'
 ```
 
 
-See [installation and maintenance](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices) for application and firewall cleanup.
+See [installation and maintenance](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices) for application and firewall cleanup, and [web settings](https://github.com/cormierconsulting/pbsgui/wiki/Windows-Server-Core#browser-settings) for listener, TLS, sessions and certificates.
