@@ -2,6 +2,11 @@
 
 # Security and vulnerability validation
 
+
+Core 9: see [local accounts and role setup](https://github.com/cormierconsulting/pbsgui/wiki/Local-Accounts) and
+[native SQL staging, restricted credentials and agent-free Always On](https://github.com/cormierconsulting/pbsgui/wiki/SQL-Credentials).
+Core 9 is an expedited test release; full standard verification is deferred to Core 10.
+
 The development branch is checked with dependency advisory scanning, source static
 analysis, workflow security analysis and a full-history secret scan. The GitHub
 [Security scans workflow](../.github/workflows/security.yml) runs on pushes and

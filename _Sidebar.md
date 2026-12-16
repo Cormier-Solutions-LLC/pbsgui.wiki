@@ -14,3 +14,6 @@
 - [Change history](https://github.com/cormierconsulting/pbsgui/wiki/Change-History)
 
 [Development source](https://github.com/cormierconsulting/pbsgui/tree/main) · [Build artifacts](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml)
+
+- [Local accounts and roles](Local-Accounts)
+- [SQL credentials and native staging](SQL-Credentials)
