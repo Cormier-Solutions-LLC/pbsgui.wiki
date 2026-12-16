@@ -3,9 +3,10 @@
 # Web interface on Windows Server Core
 
 
-Core 9: see [local accounts and role setup](https://github.com/cormierconsulting/pbsgui/wiki/Local-Accounts) and
+Core 13 supports [Proxmox VE sign-in and one-use local admin recovery](https://github.com/cormierconsulting/pbsgui/wiki/Proxmox-Authentication).
+Use `pbsgui-config admin-token` locally from an elevated terminal to generate a token.
+See also [SQL-host backup services](https://github.com/cormierconsulting/pbsgui/wiki/Backup-Services) and
 [native SQL staging, restricted credentials and agent-free Always On](https://github.com/cormierconsulting/pbsgui/wiki/SQL-Credentials).
-Core 9 is an expedited test release; full standard verification is deferred to Core 10.
 
 For local inventory, uninstall/full wipe and optional WinRM setup/diagnostics,
 see [installation and maintenance](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices#local-maintenance-and-full-wipe).

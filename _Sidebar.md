@@ -17,4 +17,5 @@
 [Development source](https://github.com/cormierconsulting/pbsgui/tree/main) · [Build artifacts](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml)
 
 - [Local accounts and roles](Local-Accounts)
+- [Proxmox VE sign-in](Proxmox-Authentication)
 - [SQL credentials and native staging](SQL-Credentials)
