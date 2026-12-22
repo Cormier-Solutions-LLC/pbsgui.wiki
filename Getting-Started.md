@@ -1,15 +1,15 @@
 # Getting started
 
-This guide applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main) in this fork.
+This guide applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main) in this fork.
 
 ## Choose a package
 
 The Windows graphical installer offers **Original Desktop, Web, CLI or All**.
 All choices share the backup engine. Desktop/All require Desktop Experience;
-select Web or CLI on Server Core. See [installation choices](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices)
+select Web or CLI on Server Core. See [installation choices](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Installation-Choices)
 for the executable installer, unified ZIP, unattended flags and upgrade behavior.
 
-Open [Server Core workflow runs](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml), choose
+Open [Server Core workflow runs](https://github.com/Cormier-Solutions-LLC/pbsgui/actions/workflows/headless.yml), choose
 a successful run for `main`, and download **pbsgui-server-core-windows-x64**.
 The downloaded Actions artifact contains a versioned Windows ZIP and its `.sha256`
 sidecar. Extract the Actions artifact first, then verify and extract the inner ZIP.
@@ -31,8 +31,8 @@ are development builds rather than a published production release.
 
 ## Prerequisites
 
-For packaged releases, use the [fork releases](https://github.com/cormierconsulting/pbsgui/releases) and check the
-full `cormier-core.N` filename. `pbsgui-config show` and web Settings identify the
+For packaged releases, use the [fork releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) and check the
+full `cs.rc.N` filename. `pbsgui-config show` and web Settings identify the
 running deployment and commit. Windows numeric product metadata alone is 0.4.0.
 
 - Windows x64. The intended server targets include Windows Server 2019/2022/2025
@@ -69,7 +69,7 @@ and the listener as needed, then exit the console to finish installation.
 
 The initial binding is `0.0.0.0:8079`, accepting HTTP on all IPv4 interfaces.
 Browse to `http://SERVER-IP:8079`; TLS and public URL filtering both default off. Follow
-[web configuration](https://github.com/cormierconsulting/pbsgui/wiki/Windows-Server-Core) for the exact listener, certificate,
+[web configuration](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Windows-Server-Core) for the exact listener, certificate,
 session and firewall commands. The installer asks before adding PBSGui to PATH
 or allowing the configured web port through a scoped Windows Firewall rule.
 
@@ -104,8 +104,8 @@ schedule, compression and encryption. You can also configure the same objects
 from the browser. Paths refer to the backup server, not the workstation.
 
 Run the new job and perform an actual restore into a new destination before
-enabling a production schedule. See [backup/restore workflows](https://github.com/cormierconsulting/pbsgui/wiki/Backup-and-Restore)
-and [operational testing](https://github.com/cormierconsulting/pbsgui/wiki/Operational-Testing).
+enabling a production schedule. See [backup/restore workflows](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-and-Restore)
+and [operational testing](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Operational-Testing).
 
 ## Upgrade and preserve data
 
@@ -123,7 +123,7 @@ part of an upgrade: existing encrypted snapshots still need their original key.
 On a Windows development machine with Rust/MSVC and C++ Build Tools:
 
 ```powershell
-git clone --branch codex/development https://github.com/cormierconsulting/pbsgui.git
+git clone --branch codex/development https://github.com/Cormier-Solutions-LLC/pbsgui.git
 cd pbsgui
 powershell -File scripts/build-server-core.ps1 -Version development
 ```

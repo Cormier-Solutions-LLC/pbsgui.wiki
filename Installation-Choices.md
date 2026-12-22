@@ -1,4 +1,4 @@
-> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
 
 # Choose an interface during installation
 
@@ -13,7 +13,7 @@ The unified Windows graphical installer offers these choices:
 | Backup service only | SQL-host engine service and maintenance scripts; managed from PBSGui elsewhere |
 
 The independently downloadable `pbsgui-service_VERSION_x64-setup.exe` and service
-ZIP contain no UI or WebView2 payload. See [SERVICE.md](https://github.com/cormierconsulting/pbsgui/wiki/Backup-Services) for enrollment,
+ZIP contain no UI or WebView2 payload. See [SERVICE.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services) for enrollment,
 approved staging roots, role permissions and the network connections required.
 
 Desktop needs Windows Desktop Experience and Microsoft Edge WebView2. It is
@@ -21,7 +21,7 @@ unavailable on Windows Server Core. Web and CLI need neither WebView2 nor IIS.
 WebView2 is installed only for Desktop/All selections; the offline installer
 includes its runtime, while the online installer downloads it when needed.
 Both verify the runtime installer's trusted Microsoft Authenticode signature
-before running it. See [SECURITY-VALIDATION.md](https://github.com/cormierconsulting/pbsgui/wiki/Security-Validation) for scan
+before running it. See [SECURITY-VALIDATION.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Security-Validation) for scan
 results, resolved advisory warnings and SQL certificate requirements.
 
 Run the installer elevated, select an interface, then choose the installation
@@ -65,8 +65,8 @@ For the graphical executable, unattended component selection is:
 
 Future release installers include the full tag version (without its leading `v`),
 including the fork subversion. For example, Core 5 will use
-`pbsgui_0.4.0-cormier-core.5_x64-setup.exe` and
-`pbsgui_0.4.0-cormier-core.5_x64-setup-online.exe`. In the commands above,
+`pbsgui_0.4.0-cs.rc.20_x64-setup.exe` and
+`pbsgui_0.4.0-cs.rc.20_x64-setup-online.exe`. In the commands above,
 replace `VERSION` with that full version. Existing Core 4 and older published
 assets retain their original filenames. CI downloads include a commit and
 workflow run/attempt identifier; local batch builds include a commit and timestamp.
@@ -96,8 +96,8 @@ Open **PBSGui - Configure Web** from the Start menu, or run elevated:
 
 This opens the configuration console, registers the web service and starts it if
 the listener is enabled. An existing valid web configuration is preserved and
-its service is restarted by a Web/All upgrade. See [SERVER-CORE.md](https://github.com/cormierconsulting/pbsgui/wiki/Windows-Server-Core)
-for HTTPS, access keys and listener settings, and [CLI.md](https://github.com/cormierconsulting/pbsgui/wiki/CLI-Reference) for terminal use.
+its service is restarted by a Web/All upgrade. See [SERVER-CORE.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Windows-Server-Core)
+for HTTPS, access keys and listener settings, and [CLI.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/CLI-Reference) for terminal use.
 
 ## Existing installations
 
@@ -205,4 +205,4 @@ unsigned; component selection does not change signing requirements.
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/INSTALLATION.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/INSTALLATION.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

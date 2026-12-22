@@ -95,8 +95,8 @@ pbsgui-cli --yes restore sql-files SQL-JOB-ID MyDatabase --backup-time 179720640
 A point-in-time file restore returns the full plus required log chain and replay
 instructions. Verify a SQL restore by inspecting the data and running the
 appropriate integrity checks; an error-free RESTORE command alone is not enough.
-See [operational tests](https://github.com/cormierconsulting/pbsgui/wiki/Operational-Testing) and the
-[point-in-time marker checklist](https://github.com/cormierconsulting/pbsgui/wiki/Manual-Integration-Checklist).
+See [operational tests](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Operational-Testing) and the
+[point-in-time marker checklist](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Manual-Integration-Checklist).
 
 ## Encryption keys
 
@@ -124,4 +124,4 @@ pbsgui-cli jobs save --file job.json
 `save --file` accepts the raw record, while the advanced `request` command accepts
 a typed engine request wrapper. Use `--secret-file` or `--prompt-secret` for
 credentials rather than command-line password arguments. The
-[complete CLI reference](https://github.com/cormierconsulting/pbsgui/wiki/CLI-Reference) covers every group and JSON schema.
+[complete CLI reference](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/CLI-Reference) covers every group and JSON schema.

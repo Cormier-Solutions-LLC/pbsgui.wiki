@@ -1,7 +1,22 @@
 # Development change history
 
-These changes are available on [main](https://github.com/cormierconsulting/pbsgui/tree/main).
+These changes are available on [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main).
 This page describes implementation and test evidence, not a production deployment.
+
+Core 15 fixes nested SQL resource extraction in graphical installers and adds a
+native extraction regression. Saved local Admin passwords work after joining
+Proxmox, with offline console verification, input-mode repair and an elevated
+local-admin reset command. Proxmox certificate rotation persists the accepted pin
+without recreating reader credentials or role mappings. Password-encrypted
+configuration recovery files support download, scheduled PBS copies and staged
+restore of settings, credentials, certificate identities and backup encryption keys.
+
+Core 14 corrects server-level permission checks in SQL credential provisioning,
+readiness and native metadata access. Discovered Always On replicas prompt to add
+the endpoint and pin its displayed certificate; accepting reruns preview. Blocked
+creation shows actionable reasons beside the button. Automated fixtures cover
+acceptance, rejection, certificate failures and changes during preview. Live SQL
+provisioning and backup remain environment qualification work.
 
 Core 13 adds Proxmox VE realm sign-in across web, desktop and CLI. Root PAM setup
 pins the server certificate and creates PBS-SQL-Backup plus a scoped group reader;
@@ -45,33 +60,33 @@ Core 7 is queued for mandatory local accounts across all three interfaces:
 Admin, Config and Read-only, with master-admin creation after access-key entry.
 Config edits settings/connections/jobs; Admin also runs backups/restores and
 manages users. These accounts are not included in Core 6. The separately queued
-[Core 9 specification](https://github.com/cormierconsulting/pbsgui/blob/main/docs/plans/CORE9-MINIMUM-SQL-BACKUP-CREDENTIALS.md)
+[Core 9 specification](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/plans/CORE9-MINIMUM-SQL-BACKUP-CREDENTIALS.md)
 requires real restricted SQL/PBS backup/restore qualification before release.
 
 Core 4 adds standalone web-host Settings for listener/TLS/session/URL changes,
 separate certificate management, explicit listener restart and diagnostics. It
 also fixes SQL/PBS/job forms on HTTP origins that do not expose randomUUID.
-See [browser settings](https://github.com/cormierconsulting/pbsgui/wiki/Windows-Server-Core#browser-settings).
+See [browser settings](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Windows-Server-Core#browser-settings).
 
 The installer maintenance update adds local inventory, uninstall/full wipe and
 optional WinRM setup/checks. Uninstall removes application firewall exposure,
 with ownership checks (Core 11 preserves manual rules). Full wipe handles app state and SYSTEM/current
 account credentials, with explicit other-account limitations. See
-[installation and maintenance](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices#local-maintenance-and-full-wipe).
+[installation and maintenance](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Installation-Choices#local-maintenance-and-full-wipe).
 
 The development installer now offers Original Desktop, Web, CLI or All three,
 with the shared engine included in each choice. The graphical and console
 installers share component and upgrade logic. See
-[installation choices](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices) for setup and unattended flags.
+[installation choices](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Installation-Choices) for setup and unattended flags.
 Optional questions cover the system PATH and a Windows Firewall rule for the
 configured web port. Both default to leaving the machine unchanged.
 
 | Commit | Change |
 | --- | --- |
-| [12b2774](https://github.com/cormierconsulting/pbsgui/commit/12b2774) | Standalone web UI, authenticated sessions, HTTPS configuration console, web Windows service and headless package |
-| [9f82f06](https://github.com/cormierconsulting/pbsgui/commit/9f82f06) | HTTP/2 authority validation for HTTPS browser access, including rejection of conflicting Host headers |
-| [b6be053](https://github.com/cormierconsulting/pbsgui/commit/b6be053) | Complete interactive/scriptable CLI, JSON output, streamed progress, secret handling and CLI-only installation |
-| [33349e4](https://github.com/cormierconsulting/pbsgui/commit/33349e4) | Operational runner, real-handler interoperability tests, native package tests, isolated test state, live recovery profiles and precise file change detection |
+| [12b2774](https://github.com/Cormier-Solutions-LLC/pbsgui/commit/12b2774) | Standalone web UI, authenticated sessions, HTTPS configuration console, web Windows service and headless package |
+| [9f82f06](https://github.com/Cormier-Solutions-LLC/pbsgui/commit/9f82f06) | HTTP/2 authority validation for HTTPS browser access, including rejection of conflicting Host headers |
+| [b6be053](https://github.com/Cormier-Solutions-LLC/pbsgui/commit/b6be053) | Complete interactive/scriptable CLI, JSON output, streamed progress, secret handling and CLI-only installation |
+| [33349e4](https://github.com/Cormier-Solutions-LLC/pbsgui/commit/33349e4) | Operational runner, real-handler interoperability tests, native package tests, isolated test state, live recovery profiles and precise file change detection |
 
 ## Operational evidence
 
@@ -79,13 +94,13 @@ At commit `33349e4`, the local offline profile passed eight stages with no failu
 Two checks were explicitly skipped: production pipe ACL round trips in the
 non-elevated shell, and live environment qualification. The native Windows package
 profile also passed, including HTTP/2/TLS authentication and restart behavior.
-The [matching GitHub Actions run](https://github.com/cormierconsulting/pbsgui/actions/runs/49468953115) passed on both
+The [matching GitHub Actions run](https://github.com/Cormier-Solutions-LLC/pbsgui/actions/runs/49468953115) passed on both
 Windows and Linux and produced the Windows package and operational reports.
 
 Those reports do not claim a real Server Core installation, live PBS/SQL recovery,
 VSS, Always On failover, service reboot behavior or actual notification delivery
-was qualified. Use the [test catalog](https://github.com/cormierconsulting/pbsgui/wiki/Operational-Testing) and
-[manual checklist](https://github.com/cormierconsulting/pbsgui/wiki/Manual-Integration-Checklist) for that evidence.
+was qualified. Use the [test catalog](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Operational-Testing) and
+[manual checklist](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Manual-Integration-Checklist) for that evidence.
 
 The new rapid-edit regression test demonstrated that the previous fingerprint
 rounded mtimes to seconds and missed same-size edits within one second. The fix
@@ -96,12 +111,12 @@ retains filesystem timestamp precision, with the regression now passing.
 The wiki is separate from the source repository. Core 3 includes the merged
 firewall and maintenance changes on main; use its release package or an artifact
 that matches the selected source revision.
-Use [successful development workflow runs](https://github.com/cormierconsulting/pbsgui/actions/workflows/headless.yml)
+Use [successful development workflow runs](https://github.com/Cormier-Solutions-LLC/pbsgui/actions/workflows/headless.yml)
 for the matching Server Core artifact, and inspect the operational report artifacts.
 
 The wiki's maintained templates and publisher are in
-[`docs/wiki`](https://github.com/cormierconsulting/pbsgui/tree/main/docs/wiki) and
-[`scripts/Publish-Wiki.ps1`](https://github.com/cormierconsulting/pbsgui/blob/main/scripts/Publish-Wiki.ps1).
+[`docs/wiki`](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main/docs/wiki) and
+[`scripts/Publish-Wiki.ps1`](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/scripts/Publish-Wiki.ps1).
 The publisher copies the full Server Core, CLI, operational testing and manual
 qualification guides from their maintained source documents and rewrites wiki links.
 

@@ -1,15 +1,16 @@
-> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
 
 # Web interface on Windows Server Core
 
 
-Core 13 supports [Proxmox VE sign-in and one-use local admin recovery](https://github.com/cormierconsulting/pbsgui/wiki/Proxmox-Authentication).
+Core 15 supports [Proxmox VE sign-in with independent local administration](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Proxmox-Authentication)
+and [encrypted application configuration backup and recovery](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/CONFIGURATION-BACKUP.md).
 Use `pbsgui-config admin-token` locally from an elevated terminal to generate a token.
-See also [SQL-host backup services](https://github.com/cormierconsulting/pbsgui/wiki/Backup-Services) and
-[native SQL staging, restricted credentials and agent-free Always On](https://github.com/cormierconsulting/pbsgui/wiki/SQL-Credentials).
+See also [SQL-host backup services](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services) and
+[native SQL staging, restricted credentials and agent-free Always On](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/SQL-Credentials).
 
 For local inventory, uninstall/full wipe and optional WinRM setup/diagnostics,
-see [installation and maintenance](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices#local-maintenance-and-full-wipe).
+see [installation and maintenance](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Installation-Choices#local-maintenance-and-full-wipe).
 These operations run locally without a WinRM connection.
 
 This fork adds a standalone web host and console configuration application. The
@@ -31,7 +32,7 @@ elevated Windows PowerShell console in that directory:
 
 Without `-Components`, the console offers Original Desktop, Web, CLI or All.
 The Server Core ZIP supplies Web/CLI; Desktop/All require the unified Windows
-package and Windows Desktop Experience. See [INSTALLATION.md](https://github.com/cormierconsulting/pbsgui/wiki/Installation-Choices).
+package and Windows Desktop Experience. See [INSTALLATION.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Installation-Choices).
 
 The Web selection installs binaries into `C:\Program Files\PBSGui`, registers the existing
 backup engine and the new `pbsgui-web` service, and starts them. On first install,
@@ -47,7 +48,7 @@ For full backup management from a terminal, launch `pbsgui-cli.exe`. It provides
 guided menus and scriptable commands without the web listener. To install only the
 engine and CLI, use `Install-ServerCore.ps1 -Components Cli` (`-CliOnly` remains an
 alias). Web selection includes the configuration console; All includes every
-interface. See [CLI.md](https://github.com/cormierconsulting/pbsgui/wiki/CLI-Reference).
+interface. See [CLI.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/CLI-Reference).
 
 The services use LocalSystem. The web service depends on `pbsgui-engine`; stopping
 or restarting the web service does not stop scheduled backups. Updating the engine
@@ -204,7 +205,7 @@ address; it does not change the listener binding or start services:
 ```
 
 Automatic changes require elevation. Printed commands need no elevation and can
-be saved for an administrator. See [CLI.md](https://github.com/cormierconsulting/pbsgui/wiki/CLI-Reference#engine-firewall-helper) for rule
+be saved for an administrator. See [CLI.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/CLI-Reference#engine-firewall-helper) for rule
 ownership, persistence, removal and failure behavior.
 
 Open `http://SERVER-IP:8079` or `https://SERVER-IP:8079` according to the configured
@@ -344,4 +345,4 @@ or firewall rule is created. Disabling TLS restores ordinary HTTP operation.
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/SERVER-CORE.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/SERVER-CORE.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

@@ -1,4 +1,4 @@
-> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
 
 # Operational validation
 
@@ -174,7 +174,7 @@ when live tests are explicitly selected, rather than a false passing skip.
 
 ## Remaining environment qualifications
 
-Use the existing [manual integration checklist](https://github.com/cormierconsulting/pbsgui/wiki/Manual-Integration-Checklist) and record these separately:
+Use the existing [manual integration checklist](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Manual-Integration-Checklist) and record these separately:
 
 - VSS snapshots of locked files, cloud-only placeholders, SQL VSS copy-only behavior.
 - SQL point-in-time restore markers before/after target `T`, actual log truncation.
@@ -216,4 +216,4 @@ No live SQL/PBS backup, destructive restore or production server change is impli
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/OPERATIONAL-TESTS.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/OPERATIONAL-TESTS.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

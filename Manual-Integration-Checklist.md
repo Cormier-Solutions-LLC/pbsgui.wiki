@@ -1,9 +1,9 @@
-> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
 
 # Testing
 
 For the executable test runner, scenario catalog, JSON/JUnit evidence and native
-web/CLI package tests, start with [OPERATIONAL-TESTS.md](https://github.com/cormierconsulting/pbsgui/wiki/Operational-Testing).
+web/CLI package tests, start with [OPERATIONAL-TESTS.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Operational-Testing).
 The manual checks below remain the environment qualification pass for VSS,
 Always On, scheduler timing, notification delivery and SQL point-in-time recovery.
 
@@ -32,7 +32,7 @@ Windows against real SQL Server and PBS. This page makes that integration layer 
 
 - The engine service installed and running; a SQL Server with TCP/IP enabled and
   `NT AUTHORITY\SYSTEM` (or your connection's login) in the `sysadmin` role; a PBS
-  server with an API token and a datastore (see [DEVELOPERS.md](https://github.com/cormierconsulting/pbsgui/blob/main/docs/DEVELOPERS.md)).
+  server with an API token and a datastore (see [DEVELOPERS.md](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/DEVELOPERS.md)).
 - In the GUI: a saved SQL connection and a saved PBS server.
 - A test database in **FULL** recovery for the point-in-time scenarios.
 - The point-in-time verifier: `scripts/sql-pitr-probe.ps1`.
@@ -77,7 +77,7 @@ Record build + date, and pass/fail per row.
 ### SQL - Always On availability group
 
 Needs a two-replica group with pbsgui on both, the same job, backup id, and PBS token
-(see [ALWAYS-ON.md](https://github.com/cormierconsulting/pbsgui/blob/main/docs/ALWAYS-ON.md)). Start with the default backup preference
+(see [ALWAYS-ON.md](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/ALWAYS-ON.md)). Start with the default backup preference
 (prefer secondary).
 
 - [ ] A database just added to the group (no full yet): within one log interval the
@@ -133,4 +133,4 @@ seconds so you have a ground-truth timeline.
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/TESTING.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/TESTING.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

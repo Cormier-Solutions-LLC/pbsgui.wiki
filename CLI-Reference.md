@@ -1,12 +1,13 @@
-> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
 
 # Complete terminal interface
 
 
-Core 13 supports [Proxmox VE sign-in and one-use local admin recovery](https://github.com/cormierconsulting/pbsgui/wiki/Proxmox-Authentication).
+Core 15 retains [local administrator recovery alongside Proxmox sign-in](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Proxmox-Authentication)
+and adds [encrypted configuration download, scheduled PBS copies and restore](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/CONFIGURATION-BACKUP.md).
 Use `pbsgui-cli admin-token` locally from an elevated terminal to generate a token.
-See also [SQL-host backup services](https://github.com/cormierconsulting/pbsgui/wiki/Backup-Services) and
-[native SQL staging, restricted credentials and agent-free Always On](https://github.com/cormierconsulting/pbsgui/wiki/SQL-Credentials).
+See also [SQL-host backup services](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services) and
+[native SQL staging, restricted credentials and agent-free Always On](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/SQL-Credentials).
 
 `pbsgui-cli.exe` is a native console interface to the backup engine. It needs no
 browser, WebView2 or web listener. Application authentication is required.
@@ -320,4 +321,4 @@ Unlink revokes controller access without remotely uninstalling or deleting data.
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/CLI.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/CLI.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

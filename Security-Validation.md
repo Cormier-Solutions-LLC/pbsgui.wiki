@@ -1,10 +1,10 @@
-> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
 
 # Security and vulnerability validation
 
 
-Core 9: see [local accounts and role setup](https://github.com/cormierconsulting/pbsgui/wiki/Local-Accounts) and
-[native SQL staging, restricted credentials and agent-free Always On](https://github.com/cormierconsulting/pbsgui/wiki/SQL-Credentials).
+Core 9: see [local accounts and role setup](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Local-Accounts) and
+[native SQL staging, restricted credentials and agent-free Always On](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/SQL-Credentials).
 Core 9 is an expedited test release; full standard verification is deferred to Core 10.
 
 The development branch is checked with dependency advisory scanning, source static
@@ -53,7 +53,7 @@ The source/workflow review also changed:
 
 ## SQL certificate requirement
 
-The web listener policy in `cormier-core.2` is configurable independently of SQL
+The web listener policy is configurable independently of SQL
 transport security. New web configurations use HTTP on `0.0.0.0:8079`, with TLS
 enforcement and public URL/Host/Origin restrictions off. HTTP transmits the access
 key and administration traffic without encryption. Administrator authentication,
@@ -139,14 +139,14 @@ The dependency gate now runs with `--deny warnings`; no advisory ignores were ad
 | RUSTSEC-2024-0429 | glib 0.18.5 | Updated to glib 0.22 through the maintained desktop cohort |
 | RUSTSEC-2026-0097 | rand 0.7.3 | Windows authentication uses a documented winauth patch with rand 0.8.8 |
 
-The [winauth patch](https://github.com/cormierconsulting/pbsgui/blob/main/docs/../vendor/winauth/README.pbsgui.md) retains integrated Windows
+The [winauth patch](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/../vendor/winauth/README.pbsgui.md) retains integrated Windows
 authentication and includes upstream source provenance and licenses. Its portable
 protocol tests and Windows SSPI handshake run in CI. Scheduling regressions cover
 DST gaps (including half-hour changes), repeated times and leap-year month ends.
 
 The non-dependency scanner counts above record the earlier full scan at revision
 `1026905`. Every push repeats all security gates; use the latest
-[security workflow reports](https://github.com/cormierconsulting/pbsgui/actions/workflows/security.yml)
+[security workflow reports](https://github.com/Cormier-Solutions-LLC/pbsgui/actions/workflows/security.yml)
 for the exact source revision and its informational observations.
 
 ## Reproduction and boundaries
@@ -196,8 +196,8 @@ modify, normally `C:\Program Files\PBSGui`, especially when opting into machine
 PATH. Keep TLS private keys and backup encryption keys protected. The scan does
 not qualify arbitrary custom installation-folder ACLs, prove the absence of new
 vulnerabilities, or replace live Server Core, SQL/PBS restore, VSS, reboot or
-penetration testing. See [OPERATIONAL-TESTS.md](https://github.com/cormierconsulting/pbsgui/wiki/Operational-Testing).
+penetration testing. See [OPERATIONAL-TESTS.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Operational-Testing).
 
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/SECURITY-VALIDATION.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/SECURITY-VALIDATION.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

@@ -43,5 +43,5 @@ The headless package embeds frontend assets into `pbsgui-web.exe` and statically
 links the C runtime. It does not depend on a browser engine installed on Server
 Core. Browser rendering happens on the administrator's workstation.
 
-See [operational testing](https://github.com/cormierconsulting/pbsgui/wiki/Operational-Testing) for the distinction between
+See [operational testing](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Operational-Testing) for the distinction between
 local component/interoperability checks and environment-dependent recovery qualification.

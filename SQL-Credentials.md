@@ -1,4 +1,4 @@
-> Applies to [main](https://github.com/cormierconsulting/pbsgui/tree/main). Check the [published releases](https://github.com/cormierconsulting/pbsgui/releases) for packaged versions and their validation status.
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
 
 # Restricted SQL backup credentials and native staging
 
@@ -18,12 +18,33 @@ transaction-log capability, review the identity, grants and discovered replica
 endpoints, then confirm creation. The CLI offers `sql credentials CONNECTION_ID`
 and its SQL menu offers the same guided operation.
 
+After a successful preview, tick the review confirmation to enable **Create
+required credentials**. If creation remains blocked, the message beside the
+button identifies existing login names, insufficient temporary administrator
+permissions, Windows-only authentication, or replicas that still need review.
+Resolve those requirements and preview again. Editing the setup requires a new
+preview and confirmation; existing logins are never overwritten.
+
+The preview shows numbered instructions and copyable PowerShell scripts by
+default. Scripts use the current paths, selected databases, Windows writer
+identities and reviewed endpoints, and prompt for missing values. Each step
+explains where to run it and what it changes. **See JSON** reveals the raw
+response for troubleshooting. Scripts are displayed for review, never run by
+the browser. Existing-login conflicts show the metadata-repair path; offline
+new-account scripts are offered only when that conflict is absent.
+
+When preview discovers another Always On replica, it reads the endpoint's
+certificate and prompts to add the replica and trust that exact fingerprint.
+Accepting adds it to the same connection and reruns preview automatically.
+Declining keeps creation blocked until the replica is reviewed. Each prompt
+shows the server, port, certificate identity, validity dates and SHA-256.
+
 Desktop/CLI first use the invoking Windows user, through a helper process running
 as that user. The preview shows the actual SQL identity. If that identity lacks
 permission, enter temporary SQL or Windows administrator credentials. Browser
 setup requires explicit temporary credentials and HTTPS. They are never saved.
 
-The preview checks effective CONTROL SERVER and CONTROL on selected databases;
+The preview checks effective CONTROL SERVER on every approved instance and CONTROL on selected databases at their writable primaries. AG secondaries receive users/grants through replication; every selected database must have an approved writable primary. The checks use effective permissions;
 membership in sysadmin is not the check. Runtime grants are selected-database
 CONNECT, BACKUP DATABASE, and optionally BACKUP LOG. Certificate-signed master
 procedures expose database-scoped state/topology and operation-correlated backup
@@ -119,6 +140,15 @@ may leave an uncertain operation: preserve its journal and SQL history until
 completion can be established. A server-confirmed failed operation can be cleaned
 and followed by a new base full. Never bypass uncertainty by deleting the journal.
 
+Native BACKUP DATABASE / BACKUP LOG commands wait for SQL Server to finish even
+when it sends no results for more than 30 seconds. The longer wait is scoped to
+the backup statement; identity, topology and history queries retain their normal
+timeout. Cancellation still drops the SQL connection and preserves the journal.
+After upgrading from a command-timeout failure, retry the same job. PBSGui checks
+the existing operation and uploads its completed backup before creating another;
+if SQL still reports it active or completion cannot be proved, the pending files
+are retained. Do not delete the staging files to force a retry.
+
 Restores prompt for separate temporary SQL/Windows administrator credentials;
 the saved backup login is never reused. Browser restores require HTTPS. Native
 backup export/manual restore remains available without an agent on a remote
@@ -133,6 +163,24 @@ Core 9 deliberately defers validation at the operator's request. Real SQL Server
 2019 restricted-login backup/restore, failover and PBS outage tests require
 explicit disposable targets and have not been claimed as completed.
 
+## Repair existing metadata helpers
+
+For existing backup accounts, select **Repair metadata helpers for existing backup
+accounts** in the original connection's credential wizard. Enter temporary
+administrator credentials, preview, confirm and select **Repair metadata helpers**.
+This repairs the signing principal's catalog/state permissions without changing
+backup logins, users, runtime passwords or saved connections. Every reviewed
+endpoint is repaired. Then run saved backup readiness and retry the job.
+
+## Global certificate setting
+
+Admins can enable **Settings > Outbound TLS certificates > Ignore TLS certificate
+errors globally**. It persists on this installation and applies to new SQL, PBS,
+Proxmox and outbound relay connections immediately. Encryption remains enabled;
+server certificates and fingerprints are not verified. Individual certificate
+acceptance is unnecessary while enabled. Disabling restores normal validation.
+The setting is off by default and is included in configuration backups.
+
 
 ---
-[Maintained source guide](https://github.com/cormierconsulting/pbsgui/blob/main/docs/SQL-CREDENTIALS.md) · [Wiki home](https://github.com/cormierconsulting/pbsgui/wiki)
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/SQL-CREDENTIALS.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)
