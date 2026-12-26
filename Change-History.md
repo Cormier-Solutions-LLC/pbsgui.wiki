@@ -3,6 +3,9 @@
 These changes are available on [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main).
 This page describes implementation and test evidence, not a production deployment.
 
+For RC20 and later, see [Release notes](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Release-Notes). This page
+keeps the earlier Core development history.
+
 Core 15 fixes nested SQL resource extraction in graphical installers and adds a
 native extraction regression. Saved local Admin passwords work after joining
 Proxmox, with offline console verification, input-mode repair and an elevated

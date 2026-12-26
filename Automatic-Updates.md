@@ -1,4 +1,20 @@
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
+
 # Automatic application updates
+
+Starting with RC32, this fork publishes only the online setup and service EXEs.
+Install RC32 manually once on RC31-or-older controllers and relays; their old
+updaters require ZIP assets. RC32 supports verified installer-only releases for
+subsequent updates, remote installation and CLI downloads. See the
+[fork release policy](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/.github/FORK-RELEASE.md) for the compatibility transition.
+
+RC35 prefers `pbsgui_<release-version>_x64-setup-online.exe` for automatic app
+updates, relay updates and controller push installation, even when a legacy ZIP
+also exists. For example, RC34 uses `pbsgui_0.4.0-cs.rc.34_x64-setup-online.exe`;
+RC35 uses its corresponding RC35 asset. This does not pin future updates to RC34.
+The service-only EXE remains available for manual SQL-host installation. Legacy
+ZIP-only repositories remain compatible. A changed selected asset or digest
+invalidates the cached download status before installation.
 
 Open **Settings > Application updates** as a PBSGui administrator. The engine
 checks the published releases in `Cormier-Solutions-LLC/pbsgui`; it does not require
@@ -6,8 +22,9 @@ the desktop or web browser to stay open. Checks are enabled every six hours by
 default. Automatic downloads and installation are off until you enable them.
 
 Choose stable releases only or stable plus release candidates. The 0.4.0-cs.rc.N series uses release candidates with whole-number
-counters. Include prereleases to receive candidate updates. Releases are considered available only after their Windows ZIP and
-checksum have both finished uploading. Older versions are never installed.
+counters. Include prereleases to receive candidate updates. Releases are considered available only after the online installer has uploaded
+with a valid GitHub SHA-256 digest, or a legacy Windows ZIP and its checksum
+have both finished uploading. Older versions are never installed.
 
 Automatic installation supports Windows x64 management installations with the
 PBSGui engine service registered to the current installation directory. Isolated
@@ -17,8 +34,9 @@ Windows package. SQL-host agents are maintained separately.
 ## Download and install options
 
 **Download updates automatically** stages a release in the engine's protected
-configuration folder. SHA-256 must match the release checksum and GitHub's
-asset digest when provided. GitHub downloads use normal HTTPS certificate
+configuration folder. Online installers require a matching GitHub SHA-256
+asset digest. Legacy ZIPs require the release checksum and must also match
+GitHub's asset digest when provided. GitHub downloads use normal HTTPS certificate
 validation, independently of the optional SQL/PBS/Proxmox certificate override.
 
 **Install updates automatically** additionally requires automatic checks and
@@ -37,15 +55,19 @@ day. An overnight window may extend into the following day. The engine installs
 at most once per scheduled window, including during a daylight-saving clock
 repetition. Explicit **Install now** is independent of the automatic schedule.
 
-The engine waits for active backups/restores and pending SQL uploads. Close the
+The engine waits for active backups/restores. Pending SQL uploads do not block
+installation: their staged files, signed journals, checkpoints and credentials
+remain in place. Resume the affected job after updating to reconcile SQL
+completion metadata and finish upload/confirmation before starting another backup. Close the
 desktop, CLI and configuration console before automatic installation. A manual
 CLI install command can exit before the helper checks for open windows. Web
 users can leave the browser open and reconnect after the services restart.
 
 The updater retains the installed interface combination, application settings,
-connections and credentials. It verifies the staged ZIP again, validates archive
-paths, preserves the previous program files, then runs the package's installer
-with `-Components Existing -NonInteractive`. If installation fails after services
+connections and credentials. It verifies the package, extracts the online
+installer into protected staging, validates paths, preserves the previous program
+files, then runs the package's installer with `-Components Existing -NonInteractive`.
+If installation fails after services
 stop, the helper attempts to restore those program files and restart services.
 Update status, the helper log and any rollback directory remain under
 `%ProgramData%\pbsgui\updates`. Program-file rollback does not replace a separate
@@ -86,3 +108,7 @@ weekday of a month. Update settings are included in configuration backups;
 downloaded packages, logs and transient update state are excluded.
 Normal configuration restoration disables automatic installation unless original
 schedules are explicitly resumed.
+
+
+---
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/UPDATES.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

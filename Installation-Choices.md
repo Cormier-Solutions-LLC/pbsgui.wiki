@@ -9,19 +9,18 @@ The unified Windows graphical installer offers these choices:
 | Original desktop | Original Tauri UI and shared backup engine |
 | Web | Browser UI host, web configuration console and shared engine |
 | CLI | Full interactive/scriptable terminal interface and shared engine |
-| All three | Desktop, web, CLI and shared engine |
+| Install all | All compatible packaged interfaces and shared engine; Web and CLI on Server Core |
 | Backup service only | SQL-host engine service and maintenance scripts; managed from PBSGui elsewhere |
 
-The independently downloadable `pbsgui-service_VERSION_x64-setup.exe` and service
-ZIP contain no UI or WebView2 payload. See [SERVICE.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services) for enrollment,
+The independently downloadable `pbsgui-service_VERSION_x64-setup.exe` contains
+no UI or WebView2 payload. See [SERVICE.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services) for enrollment,
 approved staging roots, role permissions and the network connections required.
 
 Desktop needs Windows Desktop Experience and Microsoft Edge WebView2. It is
 unavailable on Windows Server Core. Web and CLI need neither WebView2 nor IIS.
-WebView2 is installed only for Desktop/All selections; the offline installer
-includes its runtime, while the online installer downloads it when needed.
-Both verify the runtime installer's trusted Microsoft Authenticode signature
-before running it. See [SECURITY-VALIDATION.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Security-Validation) for scan
+The online installer downloads WebView2 when Desktop is selected on a compatible
+host that needs it. It verifies the runtime installer's Microsoft Authenticode
+signature before running it. See [SECURITY-VALIDATION.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Security-Validation) for scan
 results, resolved advisory warnings and SQL certificate requirements.
 
 Run the installer elevated, select an interface, then choose the installation
@@ -29,7 +28,7 @@ folder. Close the desktop application including its tray icon before upgrading,
 and install outside active backup/restore work. Every choice installs the engine
 as a LocalSystem automatic-start service. Web has a separate dependent service.
 
-Both installers also ask whether to **add PBSGui to the system PATH** and, for
+The controller installer also asks whether to **add PBSGui to the system PATH** and, for
 Web/All, **allow incoming web access through Windows Firewall**. Both are opt-in.
 PATH takes effect in new terminals. The firewall rule uses the configured TCP
 port, the web executable, Domain/Private profiles and `LocalSubnet` remote scope.
@@ -38,7 +37,7 @@ no unconfigured port is opened. It does not change the listener binding or TLS.
 
 ## Console and unattended installation
 
-The ZIP's console installer presents the same choices:
+The console installer in a build ZIP presents the same choices:
 
 ```powershell
 .\Install-PBSGui.ps1
@@ -49,7 +48,8 @@ The ZIP's console installer presents the same choices:
 .\Install-PBSGui.ps1 -Components Web -NonInteractive -AddToPath -OpenFirewall
 ```
 
-The smaller Server Core ZIP contains Web and CLI payloads. Desktop/All require
+The smaller Server Core ZIP contains Web and CLI payloads. Install all selects both;
+on Server Core it also omits Desktop when using the unified package. Explicit Desktop requires
 the unified installer or unified `pbsgui-windows-*-windows-x64.zip`, which includes
 `pbsgui.exe`. `Install-ServerCore.ps1` forwards to the same installer; its existing
 `-CliOnly` option remains an alias for `-Components Cli`.
@@ -57,19 +57,16 @@ the unified installer or unified `pbsgui-windows-*-windows-x64.zip`, which inclu
 For the graphical executable, unattended component selection is:
 
 ```powershell
-.\pbsgui_VERSION_x64-setup.exe /S /COMPONENTS=Cli
-.\pbsgui_VERSION_x64-setup.exe /S /COMPONENTS=Web
-.\pbsgui_VERSION_x64-setup.exe /S /COMPONENTS=All
-.\pbsgui_VERSION_x64-setup.exe /S /COMPONENTS=Web /ADDTOPATH /OPENFIREWALL
+.\pbsgui_VERSION_x64-setup-online.exe /S /COMPONENTS=Cli
+.\pbsgui_VERSION_x64-setup-online.exe /S /COMPONENTS=Web
+.\pbsgui_VERSION_x64-setup-online.exe /S /COMPONENTS=All
+.\pbsgui_VERSION_x64-setup-online.exe /S /COMPONENTS=Web /ADDTOPATH /OPENFIREWALL
 ```
 
-Future release installers include the full tag version (without its leading `v`),
-including the fork subversion. For example, Core 5 will use
-`pbsgui_0.4.0-cs.rc.20_x64-setup.exe` and
-`pbsgui_0.4.0-cs.rc.20_x64-setup-online.exe`. In the commands above,
-replace `VERSION` with that full version. Existing Core 4 and older published
-assets retain their original filenames. CI downloads include a commit and
-workflow run/attempt identifier; local batch builds include a commit and timestamp.
+Replace `VERSION` with the full release tag without its leading `v`, for example
+`pbsgui_0.4.0-cs.rc.36_x64-setup-online.exe`. RC32 and later publish the online
+controller installer and the service installer. Build ZIPs are separate. See
+[automatic updates](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Automatic-Updates) for the transition from older ZIP-based releases.
 
 `/D=C:\Program Files\PBSGui` can select a directory and must be the last NSIS
 argument. Unattended console installation requires an explicit component choice.
@@ -78,7 +75,7 @@ set `-FirewallRemoteAddress '10.20.30.0/24'` to restrict access to an administra
 subnet instead of the default local subnet.
 `-PlanOnly -Components All` validates the package and shows the selected files
 without changing services or requiring elevation. The ZIP does not install
-WebView2 itself; Desktop/All require an existing runtime or the graphical installer.
+WebView2 itself; Explicit Desktop requires an existing runtime or the graphical installer.
 
 ## First web configuration
 

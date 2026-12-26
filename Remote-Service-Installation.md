@@ -1,0 +1,74 @@
+> Applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tree/main). Check the [published releases](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) for packaged versions and their validation status.
+
+# Remote backup service installation
+
+Open Relay agents > Install on a server. This is a fresh-install bootstrap for Windows
+SQL hosts. Automated installation uses an existing secure WinRM listener; the wizard also guides manual and approved endpoint management installations. It does not replace existing PBSGui roles.
+
+1. **Server and credentials:** enter the server DNS name, WinRM transport/port and a
+   Windows administrator. HTTPS (5986) validates the remote certificate. Domain Kerberos
+   (5985) provides authenticated, encrypted remoting and requires DNS/domain trust.
+   The browser must use HTTPS; local desktop/CLI IPC remains available. Manual (local console, existing RDP or SSH session) and approved management platform choices provide a guided handoff with no WinRM connection or Windows credential submission. See [SERVICE.md](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services) for the service installer and private enrollment file.
+2. **Diagnostics and remediation (conditional):** if either read-only verification fails, the wizard classifies the error, shows the target and sanitized original message, and provides local instructions, copyable/downloadable diagnostic PowerShell where applicable, Retry verification or Change connection method. Correct the reported issue through approved local administration before retrying. A successful check skips this step. A genuine unsafe directory remains blocking; the corrected ACL mask distinguishes read/list/execute rights from actual mutation rights.
+3. **Verify access and options:** read-only checks report the actual Windows identity,
+   elevated administrator token, x64/PowerShell compatibility, SQL services and free
+   space. Choose a unique relay name, reachable controller address, a new dedicated
+   staging folder, optional PATH registration and SQL staging writers. The application
+   installs in the protected Program Files/PBSGui location. Custom application locations
+   use the local installer. If the controller listener is not yet running, TCP reachability
+   is explicitly deferred until enrollment starts it, before any remote files are copied.
+4. **Confirm and install:** review the machine, paths, version and permissions, then check
+   the confirmation box and install. The target identity/options are rechecked and the
+   review token is consumed once. PBSGui downloads its matching published Windows package,
+   verifies its checksum, transfers it over WinRM, verifies it again, extracts only the
+   service components into a private temporary folder, and installs/enrolls the service.
+   Selected staging writer permissions are applied only after authenticated reconnection.
+
+The supplied Windows password is kept only in attempt memory and sent to the local
+PowerShell helper through stdin, never command arguments or a credential file. Request
+Debug output redacts it. The relay enrollment is a separate dedicated credential, stored
+through the existing protected pending import and Windows credential store. Deployment
+status IDs may survive a browser reload in session storage; no password is stored there.
+The controller serializes deployments, bounds helper time/output, and exposes phase status.
+
+Existing WinRM, certificate validation, TrustedHosts, UAC, execution policy and firewall
+rules are not relaxed. The wizard does not disable remote endpoint certificate verification. For a service-only host without working WinRM certificate trust, the manual installer supports an explicit, independently verified controller TLS fingerprint. Diagnostic scripts do not modify ACLs, listeners, firewall rules or services. PowerShell policy must permit the bundled helper. The SQL host
+needs WinRM access from the controller and outbound access to its relay port; it does not
+need GitHub access for this initial transfer. SQL grants and backup jobs are unchanged.
+
+If a transfer, installation or connection fails, inspect the target and reserved relay
+registration before retrying. Installation is never automatically replayed. Existing
+application folders are refused, and enrollment is retained after uncertain failures.
+Temporary payload cleanup is confined to the uniquely named private installation folder.
+A controller restart loses runtime status/reviews; inspect the host before another attempt.
+
+## RC36 examples
+
+The screenshots use a sample SQL host. After a connection failure, review the
+target and error before running any read-only diagnostics. If you correct the issue,
+select **Retry verification** to repeat the failed check.
+
+![Diagnostics and remediation after a sample WinRM connection failure](https://raw.githubusercontent.com/Cormier-Solutions-LLC/pbsgui/c02d58a7389b6bedbca1b9737311396be6817d85/docs/screenshots/rc36-remote-service-diagnostics.jpg)
+
+Select **Change connection method** to choose **Manual** or **Existing authorized
+management platform**, then select **Show installation instructions**. For a new
+relay, verify the controller fingerprint during enrollment. For an existing relay,
+use the matching [service installer](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services) and retain its enrollment.
+
+![Manual installation instructions for a sample SQL host](https://raw.githubusercontent.com/Cormier-Solutions-LLC/pbsgui/c02d58a7389b6bedbca1b9737311396be6817d85/docs/screenshots/rc36-remote-service-manual.jpg)
+
+## Related fixes
+
+The update handoff now polls public `/health/startup` for version/readiness; management
+metadata remains authenticated. The previous `/api/info` poll received 401 after restart
+cleared its session and could leave an already-running service behind a stuck update
+screen. Reconnect now is always available and fresh sign-in bypasses an obsolete handoff.
+
+Phase timing shows historical average, actual elapsed time, a live total calculated as
+elapsed/fraction complete, and approximate remaining time. Live projections need a valid
+reported percentage and can change when SQL reports coarse progress increments. Whole-job
+historical estimates remain separate from the current phase percentage.
+
+
+---
+[Maintained source guide](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/REMOTE-SERVICE-INSTALL.md) · [Wiki home](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki)

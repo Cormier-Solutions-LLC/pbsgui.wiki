@@ -8,15 +8,25 @@ The service package contains one runtime executable, `pbsgui-engine.exe`, plus
 installation/removal scripts and this guide. It installs no desktop, web host,
 configuration application, backup CLI application or WebView2 runtime.
 
+For guided WinRM installation or help choosing a manual deployment method, open
+**Relay agents > Install on a server**. See [remote service installation](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Remote-Service-Installation)
+for verification, diagnostics and manual options.
+
 ## Pair a SQL host
 
-1. In PBSGui, open **Backup Services** as Admin. Enter a unique service name and
+1. In PBSGui, open **Relay agents** as Admin. Enter a unique service name and
    the reachable controller hostname and relay port (normally `proxy:8317`).
 2. Review and download the private enrollment file. Browser enrollment requires
    HTTPS. It includes this service's credential and the pinned controller TLS
    fingerprint; keep it private and delete your download after successful pairing.
 3. Run the service installer elevated on the SQL host and select that file.
-   Alternatively extract the service ZIP and run:
+   The interactive installer shows the controller, service name and SHA-256
+   fingerprint. Compare it with the controller and check **I accept this controller
+   certificate** to continue. Self-signed certificates are supported by pinning;
+   accepting one does not disable verification of the exact fingerprint. Both
+   colon-separated and compact SHA-256 fingerprints are accepted. If the file
+   changes after review, installation stops before applying the enrollment.
+   Alternatively, if you built a service ZIP, extract it and run:
 
    ```powershell
    .\Install-PBSGui.ps1 -Components Service -NonInteractive -EnrollmentFile .\DB01-enrollment.json
@@ -25,7 +35,7 @@ configuration application, backup CLI application or WebView2 runtime.
    Optional `-ServiceStagingDirectory D:\PBSGuiSqlStaging` approves a new dedicated
    local staging folder. Upgrades preserve this root. An existing management
    installation cannot be silently converted to a service-only SQL host.
-4. Refresh **Backup Services**, select the connected service and load its setup.
+4. Refresh **Relay agents**, select the connected service and load its setup.
    Select the discovered local SQL Database Engine service identities allowed to
    write. Saving creates/protects the dedicated staging directory. It cannot
    adopt an existing unrelated directory or grant arbitrary Windows identities.
@@ -41,10 +51,12 @@ firewall policies are preserved. The service holds only its own enrollment
 credential in the LocalSystem credential vault; SQL/PBS credentials stay on the
 controller. A protected temporary enrollment copy is removed after vault import.
 
-This version manages setup, configuration, status and backup jobs. Restart,
-upgrade and uninstall are local operations, not remote PBSGui actions. Unlinking
-a registration revokes its controller access without removing remote software
-or staged files. Remove connection/replica bindings before unlinking.
+Use [Push upgrade or Push upgrade all](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Relay-Updates#push-upgrades-from-the-controller)
+for existing enrolled relays with approved WinRM access. For a local upgrade,
+run the matching service installer after jobs and transfers are idle and preserve
+the existing enrollment. Use the local service controls for restart or uninstall.
+Unlinking a registration revokes its controller access and leaves the software and
+staged files on the host. Remove connection and replica bindings before unlinking.
 
 For local removal, use the installed uninstaller or
 `Manage-PBSGui.ps1 -Operation Uninstall`. Add `-Wipe` only when you intend to

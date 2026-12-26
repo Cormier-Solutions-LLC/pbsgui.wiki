@@ -139,7 +139,7 @@ The dependency gate now runs with `--deny warnings`; no advisory ignores were ad
 | RUSTSEC-2024-0429 | glib 0.18.5 | Updated to glib 0.22 through the maintained desktop cohort |
 | RUSTSEC-2026-0097 | rand 0.7.3 | Windows authentication uses a documented winauth patch with rand 0.8.8 |
 
-The [winauth patch](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/docs/../vendor/winauth/README.pbsgui.md) retains integrated Windows
+The [winauth patch](https://github.com/Cormier-Solutions-LLC/pbsgui/blob/main/vendor/winauth/README.pbsgui.md) retains integrated Windows
 authentication and includes upstream source provenance and licenses. Its portable
 protocol tests and Windows SSPI handshake run in CI. Scheduling regressions cover
 DST gaps (including half-hour changes), repeated times and leap-year month ends.

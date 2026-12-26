@@ -5,17 +5,26 @@ This guide applies to [main](https://github.com/Cormier-Solutions-LLC/pbsgui/tre
 ## Choose a package
 
 The Windows graphical installer offers **Original Desktop, Web, CLI or All**.
-All choices share the backup engine. Desktop/All require Desktop Experience;
+All choices share the backup engine. Explicit Desktop requires Desktop Experience;
 select Web or CLI on Server Core. See [installation choices](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Installation-Choices)
 for the executable installer, unified ZIP, unattended flags and upgrade behavior.
 
-Open [Server Core workflow runs](https://github.com/Cormier-Solutions-LLC/pbsgui/actions/workflows/headless.yml), choose
-a successful run for `main`, and download **pbsgui-server-core-windows-x64**.
-The downloaded Actions artifact contains a versioned Windows ZIP and its `.sha256`
-sidecar. Extract the Actions artifact first, then verify and extract the inner ZIP.
-Do not use an upstream desktop installer when you want this fork's headless tools.
+Open the [published fork release](https://github.com/Cormier-Solutions-LLC/pbsgui/releases) and choose the release
+candidate you intend to install. RC32 and later publish two installers:
 
-The package contains:
+| Installer | Where to use it |
+| --- | --- |
+| `pbsgui_<version>_x64-setup-online.exe` | Controller with Desktop, Web, CLI or Install all. Use Web or CLI on Server Core. |
+| `pbsgui-service_<version>_x64-setup.exe` | SQL host that runs a service-only relay. Follow [backup service enrollment](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Backup-Services). |
+
+On RC31 or earlier, run the matching newer EXE once to transition from ZIP-based
+updates. An RC33 or newer controller can also [push an update](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Relay-Updates)
+to enrolled older relays with approved WinRM access. See [release notes](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Release-Notes)
+for version-specific changes.
+
+For console installation from a build ZIP, use the separate Server Core build
+described in [Windows Server Core](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Windows-Server-Core). Build availability
+depends on the selected workflow run and retention. A headless ZIP contains:
 
 | File | Purpose |
 | --- | --- |
@@ -56,7 +65,8 @@ installer; PowerShell 7+ is required by the operational test runner.
 
 ## Install the engine and web UI
 
-From the extracted package, in an elevated PowerShell console:
+Run the online setup elevated and select **Web**. If using an extracted build
+ZIP, run this command in an elevated PowerShell console:
 
 ```powershell
 .\Install-PBSGui.ps1 -Components Web
@@ -80,7 +90,8 @@ or allowing the configured web port through a scoped Windows Firewall rule.
 & 'C:\Program Files\PBSGui\pbsgui-cli.exe'
 ```
 
-This installs the engine and complete terminal interface without configuring a
+For the online setup, select **CLI**. Either method installs the engine and
+complete terminal interface without configuring a
 web service. For an existing installation with an active dependent web service,
 choose Web/All to upgrade both or stop the web service first. CLI-only
 installation does not silently take over or stop an active web installation.
