@@ -64,7 +64,7 @@ For the graphical executable, unattended component selection is:
 ```
 
 Replace `VERSION` with the full release tag without its leading `v`, for example
-`pbsgui_0.4.0-cs.rc.38_x64-setup-online.exe`. RC32 and later publish the online
+`pbsgui_0.4.0-cs.rc.39_x64-setup-online.exe`. RC32 and later publish the online
 controller installer and the service installer. Build ZIPs are separate. See
 [automatic updates](https://github.com/Cormier-Solutions-LLC/pbsgui/wiki/Automatic-Updates) for the transition from older ZIP-based releases.
 
